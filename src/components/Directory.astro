@@ -61,7 +61,14 @@ const copy = {
       {items.map(p => <ListingCard p={p} />)}
       <div class="empty" data-empty hidden={items.length > 0}>
         {kind === 'installer'
-          ? <span>We're adding individual installers now. <a href="/list-your-business/">Are you an installer? Get listed free →</a></span>
+          ? <div class="inst-soon">
+              <strong>Individual installer listings are opening soon.</strong>
+              <span>We're checking each installer before listing them. In the meantime:</span>
+              <div class="inst-soon-actions">
+                <a href="/quote/" class="btn btn-sun btn-sq btn-sm">Need an installer? Get matched</a>
+                <button type="button" class="btn btn-outline-navy btn-sm" data-feedback="installer">I'm an installer: register interest</button>
+              </div>
+            </div>
           : <span>No {copy.noun} match those filters. Many listings don't have a confirmed service area yet — try "All 14 parishes".</span>}
       </div>
     </div>
@@ -116,3 +123,8 @@ const copy = {
   ftog.addEventListener('click', () => { const o = fbox.classList.toggle('open'); ftog.setAttribute('aria-expanded', String(o)); });
   apply();
 </script>
+<style>
+  .inst-soon { display:flex; flex-direction:column; gap:8px; text-align:left; }
+  .inst-soon strong { font-family:var(--display); font-size:18px; color:var(--navy); }
+  .inst-soon-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+</style>

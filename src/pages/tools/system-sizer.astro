@@ -9,9 +9,10 @@ const seg = (key: string, opts: [string, string][]) => ({ key, opts });
 ---
 <Base title="What size solar system do I need?" description="Answer a few questions about your home and appliances to get a rough solar spec — panels, battery, inverter, price range and financing — in Jamaican dollars." section="tools">
   <div class="wrap pad-section" data-sizer data-inv={JSON.stringify(hybrids)} data-supa={JSON.stringify(supa)}>
-    <div class="kicker">Solar sizer</div>
+    <div class="kicker">Solar sizer <span class="sz-beta">Beta</span></div>
     <h1 class="h1">What size solar system does your home need?</h1>
     <p class="lede">You don't need to know your kWh. Tell us about your house and appliances and we'll work out a rough spec, a price range and how you could pay for it.</p>
+    <p class="sz-betanote"><strong>This tool is in beta.</strong> We're still checking its numbers with installers, so treat the result as a starting point for a conversation, not a final answer. If something looks off, tell us using the feedback under your estimate.</p>
 
     <div class="sz-grid">
       <form class="sz-qs" data-form autocomplete="off" onsubmit="return false">
@@ -135,7 +136,18 @@ const seg = (key: string, opts: [string, string][]) => ({ key, opts });
             <div class="sz-preview" data-preview hidden>Preview mode: Supabase isn't configured, so this request wasn't saved.</div>
           </div>
           <div style="height:1px; background:#2A3832; margin:22px 0 16px"></div>
-          <div class="assump">Rough estimate from typical appliance use, about 5 sun-hours a day, J$47/kWh and 2026 Jamaican package prices. Not a quote. <a href="/methodology/#sizer">How we estimate</a></div>
+          <div class="sz-rate" data-rate>
+            <div class="sz-rate-q"><span>Does this estimate look about right?</span>
+              <span class="sz-rate-btns"><button type="button" data-rate-v="up" aria-label="Yes, looks right">👍</button><button type="button" data-rate-v="down" aria-label="No, something seems off">👎</button></span></div>
+            <form class="sz-rate-more" data-rate-more hidden novalidate>
+              <label for="sz-rate-msg" data-rate-lbl>What seemed off? (too big, too small, price, something missing…)</label>
+              <textarea id="sz-rate-msg" rows="3" maxlength="3000"></textarea>
+              <input type="email" id="sz-rate-email" placeholder="Email (optional, if you'd like a reply)" maxlength="200" autocomplete="email" />
+              <button type="submit" class="btn btn-sun btn-sq btn-sm" data-rate-send>Send</button>
+            </form>
+            <div class="sz-rate-done" data-rate-done hidden></div>
+          </div>
+          <div class="assump"><strong style="color:#fff">Beta estimate, not a quote.</strong> Based on typical appliance use, about 5 sun-hours a day, J$47/kWh and 2026 Jamaican package prices. A licensed installer must confirm your sizing and price with a site visit before you buy. <a href="/methodology/#sizer">How we estimate</a></div>
         </div>
       </aside>
     </div>
@@ -191,12 +203,25 @@ const seg = (key: string, opts: [string, string][]) => ({ key, opts });
   .sz-chips { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; }
   .sz-chips span { font-size:12px; background:#1C2A24; border:1px solid #3A4A42; border-radius:6px; padding:3px 8px; color:#D5E0D9; }
   .sz-preview { margin-top:12px; font-size:12.5px; color:#F6C25A; }
+  .sz-beta { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; background:var(--sun); color:var(--navy); font-size:10.5px; font-weight:700; letter-spacing:1px; vertical-align:1px; }
+  .sz-betanote { margin:-4px 0 26px; max-width:760px; padding:12px 14px; border-radius:10px; background:var(--sun-wash); border:1px solid var(--sun-border); font-size:14.5px; line-height:1.55; color:var(--ink-2); }
+  .sz-rate { margin-bottom:16px; }
+  .sz-rate-q { display:flex; flex-direction:column; align-items:flex-start; gap:8px; font-size:14px; font-weight:600; color:#fff; }
+  .sz-rate-btns { display:flex; gap:6px; }
+  .sz-rate-btns button { cursor:pointer; font-size:18px; line-height:1; padding:8px 12px; border-radius:8px; border:1px solid #3A4A42; background:#1C2A24; }
+  .sz-rate-btns button[aria-pressed="true"] { border-color:var(--sun); background:#2A3832; }
+  .sz-rate-more { margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+  .sz-rate-more label { font-size:13px; color:#9DB0A5; }
+  .sz-rate-more textarea, .sz-rate-more input { width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid #3A4A42; background:#fff; color:var(--ink); font:14px var(--text); }
+  .sz-rate-more .btn { align-self:flex-start; }
+  .sz-rate-done { margin-top:10px; font-size:13.5px; color:#D5E0D9; }
   .sz-bar { display:none; position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--navy); color:#fff; padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px)); font-size:14px; font-weight:600; justify-content:space-between; gap:12px; align-items:center; }
   .sz-bar a { color:var(--sun); white-space:nowrap; }
   @media (max-width: 900px) { .sz-bar { display:flex; } }
 </style>
 
 <script>
+  import { sendFeedback } from '../../lib/feedback';
   import { compute, financing, sizeBand, priceBand, encodeAnswers, newSpecId, jm, money, DEFAULT_ANSWERS, type Answers } from '../../lib/sizer';
   const root = document.querySelector<HTMLElement>('[data-sizer]')!;
   const INV: { b: string; m: string; kw: number }[] = JSON.parse(root.dataset.inv!);
@@ -294,6 +319,36 @@ const seg = (key: string, opts: [string, string][]) => ({ key, opts });
     saved = { id, first: name.split(/\s+/)[0].slice(0, 40), preview };
     try { localStorage.setItem(LS, JSON.stringify(saved)); } catch {}
     update();
+  });
+
+  // "Does this look right?" rating — goes to the feedback table with the answers and result for context
+  const rateBox = $('[data-rate]'), more = $<HTMLFormElement>('[data-rate-more]'), rdone = $('[data-rate-done]');
+  let rating: 'up' | 'down' | null = null;
+  const ctx = () => { const r = compute(A); return { spec_id: saved?.id ?? null, answers: A, pv_kw: r.pvKw, battery_kwh: r.batteryKwh, inverter_kw: r.inverterKw, price_low: r.priceLow, price_high: r.priceHigh }; };
+  rateBox.querySelectorAll<HTMLButtonElement>('[data-rate-v]').forEach(b => b.addEventListener('click', async () => {
+    rating = b.dataset.rateV as 'up' | 'down';
+    rateBox.querySelectorAll('[data-rate-v]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    rdone.hidden = true;
+    if (rating === 'up') {
+      more.hidden = true;
+      const res = await sendFeedback({ kind: 'sizer', rating, parish: A.parish, context: ctx() });
+      rdone.textContent = res === 'error' ? "Couldn't send that just now." : 'Thanks! Anything we could do better? Use the feedback button any time.';
+      rdone.hidden = false;
+    } else {
+      more.hidden = false;
+      $<HTMLTextAreaElement>('#sz-rate-msg').focus();
+    }
+  }));
+  more.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $<HTMLTextAreaElement>('#sz-rate-msg').value.trim(), email = $<HTMLInputElement>('#sz-rate-email').value.trim();
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { rdone.textContent = 'That email address doesn’t look right.'; rdone.hidden = false; return; }
+    const btn = $<HTMLButtonElement>('[data-rate-send]'); btn.disabled = true; btn.textContent = 'Sending…';
+    const res = await sendFeedback({ kind: 'sizer', rating: 'down', message: msg || null, email: email || null, parish: A.parish, context: ctx() });
+    btn.disabled = false; btn.textContent = 'Send';
+    if (res === 'error') { rdone.textContent = "Couldn't send that just now. Check your connection and try again."; rdone.hidden = false; return; }
+    more.hidden = true; more.reset();
+    rdone.textContent = 'Thanks, this really helps us fix the sizer.'; rdone.hidden = false;
   });
 
   update();

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import Feedback from '../components/Feedback.astro';
 
 interface Props {
   title: string;
@@ -112,6 +113,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://jamaicasola
           <a href="/methodology/">Methodology &amp; disclosure</a>
           <a href="/list-your-business/">List or claim your business</a>
           <a href="/contact/">Contact</a>
+          <a href="/contact/#feedback" data-feedback="feedback">Send feedback</a>
           <a href="/privacy/">Privacy</a>
         </div>
       </div>
@@ -127,6 +129,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://jamaicasola
     </div>
   </footer>
 </div>
+<Feedback />
 <script>
   const t = document.querySelector('[data-menu-toggle]');
   const n = document.getElementById('site-nav');

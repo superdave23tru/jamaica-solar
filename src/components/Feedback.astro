@@ -1,0 +1,150 @@
+---
+// Sitewide "Questions / Feedback" button and form.
+// Any element with data-feedback="question|feedback|problem|installer" opens the form preset to that type.
+import { PARISHES } from '../lib/data';
+---
+<button type="button" class="fb-fab" data-feedback="question" aria-haspopup="dialog">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+  <span>Questions / Feedback</span>
+</button>
+
+<dialog class="fb-dlg" data-fb-dlg aria-labelledby="fb-title">
+  <form class="fb-form" data-fb-form novalidate>
+    <button type="button" class="fb-x" data-fb-close aria-label="Close">×</button>
+    <div data-fb-body>
+      <h2 id="fb-title" class="fb-t">Questions or comments?</h2>
+      <p class="fb-p">We're new and still improving. Tell us what's confusing, what's wrong or what you'd like to see. We read everything.</p>
+
+      <fieldset class="fb-kinds">
+        <legend class="sr-only">What's this about?</legend>
+        <label><input type="radio" name="kind" value="question" checked /> <span>A question</span></label>
+        <label><input type="radio" name="kind" value="feedback" /> <span>Feedback / idea</span></label>
+        <label><input type="radio" name="kind" value="problem" /> <span>Something's wrong</span></label>
+        <label><input type="radio" name="kind" value="installer" /> <span>I'm an installer</span></label>
+      </fieldset>
+
+      <div class="fb-inst" data-fb-inst hidden>
+        <strong>Individual installer?</strong> We're opening the installer directory soon. Leave your details and the parishes you work in, and we'll reach out when it opens.
+      </div>
+
+      <label class="fb-l" for="fb-msg" data-fb-msg-label>Your message</label>
+      <textarea id="fb-msg" name="message" rows="4" maxlength="3000" required></textarea>
+
+      <div class="fb-two">
+        <div><label class="fb-l" for="fb-name">Name <small>optional</small></label><input id="fb-name" name="name" autocomplete="name" maxlength="120" /></div>
+        <div data-fb-parish hidden><label class="fb-l" for="fb-parish">Main parish</label>
+          <select id="fb-parish" name="parish"><option value="">Choose…</option>{PARISHES.map(p => <option value={p}>{p}</option>)}</select></div>
+      </div>
+      <div class="fb-two">
+        <div><label class="fb-l" for="fb-email">Email <small data-fb-email-hint>optional, if you'd like a reply</small></label><input id="fb-email" name="email" type="email" autocomplete="email" maxlength="200" /></div>
+        <div data-fb-phone hidden><label class="fb-l" for="fb-phone">WhatsApp / phone</label><input id="fb-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" /></div>
+      </div>
+
+      <div class="fb-err" data-fb-err hidden></div>
+      <button type="submit" class="btn btn-sun btn-sq btn-block" data-fb-send>Send</button>
+      <p class="fb-fine">We don't share your details. <a href="/privacy/">Privacy</a></p>
+    </div>
+    <div class="fb-done" data-fb-done hidden>
+      <div class="fb-t">Thanks, got it.</div>
+      <p class="fb-p" data-fb-done-txt></p>
+      <button type="button" class="btn btn-outline-navy btn-sm" data-fb-close>Close</button>
+    </div>
+  </form>
+</dialog>
+
+<style is:global>
+  .fb-fab { position:fixed; right:18px; bottom:18px; z-index:30; display:flex; align-items:center; gap:8px; border:none; cursor:pointer;
+    background:var(--navy); color:#fff; font:700 14px/1 var(--text); padding:12px 16px; border-radius:999px; box-shadow:var(--shadow-float); }
+  .fb-fab:hover { background:var(--navy-2); }
+  @media (max-width: 600px) { .fb-fab span { display:none; } .fb-fab { padding:13px; } }
+  /* keep clear of the sizer's sticky mobile bar */
+  @media (max-width: 900px) { body:has(.sz-bar) .fb-fab { bottom:calc(68px + env(safe-area-inset-bottom,0px)); } }
+  @media print { .fb-fab, .fb-dlg { display:none !important; } }
+
+  .fb-dlg { border:none; border-radius:16px; padding:0; width:min(520px, calc(100vw - 24px)); max-height:calc(100dvh - 24px); box-shadow:var(--shadow-float); color:var(--ink); }
+  .fb-dlg::backdrop { background:rgba(21,33,28,.45); }
+  .fb-form { position:relative; padding:26px 24px 20px; display:block; }
+  .fb-x { position:absolute; top:10px; right:12px; border:none; background:none; font-size:28px; line-height:1; cursor:pointer; color:var(--muted); }
+  .fb-t { font-family:var(--display); font-weight:800; font-size:22px; color:var(--navy); margin:0 0 6px; padding-right:28px; }
+  .fb-p { margin:0 0 16px; font-size:14.5px; line-height:1.55; color:var(--muted); }
+  .fb-kinds { border:none; margin:0 0 14px; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .fb-kinds label { cursor:pointer; }
+  .fb-kinds input { position:absolute; opacity:0; pointer-events:none; }
+  .fb-kinds span { display:inline-block; border:1.5px solid #CFD8D2; border-radius:8px; padding:8px 12px; font-size:14px; font-weight:500; }
+  .fb-kinds input:checked + span { border-color:var(--green); background:var(--green-tint); color:var(--green-dark); font-weight:700; }
+  .fb-kinds input:focus-visible + span { outline:2px solid var(--green); outline-offset:2px; }
+  .fb-inst { background:var(--sun-wash); border:1px solid var(--sun-border); border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.5; margin-bottom:14px; }
+  .fb-l { display:block; font-weight:600; font-size:14px; color:var(--navy); margin:10px 0 5px; }
+  .fb-l small { font-weight:400; color:var(--muted); }
+  .fb-form textarea, .fb-form input:not([type=radio]), .fb-form select { width:100%; box-sizing:border-box; padding:11px 12px; border:1px solid #CFD8D2; border-radius:8px; font:15px var(--text); color:var(--ink); background:#fff; }
+  .fb-form textarea { resize:vertical; min-height:96px; }
+  .fb-two { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  .fb-two > div:only-child, .fb-two > div:has(+ [hidden]) { grid-column:1 / -1; }
+  @media (max-width: 480px) { .fb-two { grid-template-columns:1fr; } }
+  .fb-err { margin:12px 0 0; font-size:13.5px; color:#B4580B; }
+  .fb-form .btn-block { margin-top:16px; }
+  .fb-fine { margin:10px 0 0; font-size:12.5px; color:var(--muted); text-align:center; }
+  .fb-fine a { text-decoration:underline; }
+  .fb-done { padding:8px 0 4px; }
+</style>
+
+<script>
+  import { sendFeedback, type FeedbackKind } from '../lib/feedback';
+  const dlg = document.querySelector<HTMLDialogElement>('[data-fb-dlg]')!;
+  const form = dlg.querySelector<HTMLFormElement>('[data-fb-form]')!;
+  const q = <T extends HTMLElement = HTMLElement>(s: string) => dlg.querySelector<T>(s)!;
+  const body = q('[data-fb-body]'), done = q('[data-fb-done]'), err = q('[data-fb-err]'), send = q<HTMLButtonElement>('[data-fb-send]');
+
+  const LABELS: Record<string, string> = {
+    question: 'Your question', feedback: 'Your feedback or idea', problem: 'What went wrong? (which page, what you expected)',
+    installer: 'Tell us about your work (services, years installing, any certifications)',
+  };
+  function setKind(k: string) {
+    const r = form.querySelector<HTMLInputElement>(`input[name=kind][value="${k}"]`);
+    if (r) r.checked = true;
+    const inst = k === 'installer';
+    q('[data-fb-inst]').hidden = !inst;
+    q('[data-fb-parish]').hidden = !inst;
+    q('[data-fb-phone]').hidden = !inst;
+    q('[data-fb-email-hint]').textContent = inst ? 'or phone below' : "optional, if you'd like a reply";
+    q('[data-fb-msg-label]').textContent = LABELS[k] ?? 'Your message';
+  }
+  form.addEventListener('change', e => { const t = e.target as HTMLInputElement; if (t.name === 'kind') setKind(t.value); });
+
+  function open(kind = 'question') {
+    body.hidden = false; done.hidden = true; err.hidden = true;
+    setKind(kind);
+    dlg.showModal();
+    q<HTMLTextAreaElement>('#fb-msg').focus();
+  }
+  document.addEventListener('click', e => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-feedback]');
+    if (t) { e.preventDefault(); open(t.dataset.feedback); }
+    if ((e.target as HTMLElement).closest('[data-fb-close]')) dlg.close();
+  });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // click on backdrop
+  if (location.hash === '#feedback' || location.hash === '#register') open(location.hash === '#register' ? 'installer' : 'question');
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const s = (k: string) => String(fd.get(k) ?? '').trim();
+    const kind = s('kind') as FeedbackKind, message = s('message'), email = s('email'), phone = s('phone');
+    const fail = (m: string) => { err.textContent = m; err.hidden = false; };
+    err.hidden = true;
+    if (message.length < 3) return fail('Add a short message first.');
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('That email address doesn’t look right.');
+    if (kind === 'installer' && !email && !phone) return fail('Leave an email or phone number so we can reach you.');
+    send.disabled = true; send.textContent = 'Sending…';
+    const res = await sendFeedback({ kind, message, name: s('name') || null, email: email || null,
+      phone: kind === 'installer' ? phone || null : null, parish: kind === 'installer' ? s('parish') || null : null });
+    send.disabled = false; send.textContent = 'Send';
+    if (res === 'error') return fail("We couldn't send that just now. Check your connection and try again.");
+    q('[data-fb-done-txt]').textContent =
+      res === 'preview' ? 'Preview mode: Supabase isn’t configured, so this wasn’t saved.'
+      : kind === 'installer' ? "We'll be in touch when the installer directory opens."
+      : email ? "We'll reply by email, usually within a few days." : 'Thanks for helping us improve the site.';
+    form.reset();
+    body.hidden = true; done.hidden = false;
+  });
+</script>

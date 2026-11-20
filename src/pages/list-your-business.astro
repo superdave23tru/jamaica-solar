@@ -24,22 +24,43 @@ import { PARISHES, SERVICES } from '../lib/data';
         <legend style="font-size:14px; font-weight:600; color:#15211C; padding:0 6px">Services</legend>
         <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px 12px; font-size:14.5px">{SERVICES.map(s => <label><input type="checkbox" name="services" value={s} /> {s}</label>)}</div>
       </fieldset>
-      <div class="field" style="grid-column:1/-1"><label for="l-logo">Logo (PNG, JPG or SVG, square, under 1 MB)</label><input id="l-logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="padding:10px" /><div class="small" style="margin-top:6px">By uploading, you confirm you're authorised to let Jamaica Solar display this logo on your listing.</div></div>
       <div class="field" style="grid-column:1/-1"><label for="l-cred">Credentials (optional)</label><input id="l-cred" name="credentials" placeholder="e.g. GER-registered electrician, NABCEP certified, inverter brands you install" /></div>
       <div style="grid-column:1/-1; display:flex; gap:14px; align-items:center; flex-wrap:wrap">
         <button type="submit" class="btn btn-sun btn-sq">Submit</button>
         <span class="small" data-msg></span>
+      </div>
+      <div class="small" style="grid-column:1/-1">Have a logo? We'll ask for it when we confirm your listing. We only use your details to set up and verify your listing. <a href="/privacy/" style="text-decoration:underline">Privacy</a>
       </div>
     </form>
     <div class="panel" style="margin-top:30px">Interested in a sponsored placement? Sponsored listings appear first and are always labelled. <a href="/contact/" style="text-decoration:underline">Contact us</a>.</div>
   </div>
 </Base>
 <script>
+  import { sendFeedback } from '../lib/feedback';
   const f = document.querySelector<HTMLFormElement>('[data-list]')!;
+  const msg = document.querySelector<HTMLElement>('[data-msg]')!;
+  const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const claim = new URLSearchParams(location.search).get('claim');
   if (claim) (f.elements.namedItem('claim') as HTMLInputElement).value = claim;
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
-    document.querySelector('[data-msg]')!.textContent = 'Preview mode: submissions are not being saved yet. Please email us in the meantime.';
+    const fd = new FormData(f);
+    const s = (k: string) => String(fd.get(k) ?? '').trim();
+    const name = s('name'), contact = s('contact'), phone = s('phone'), email = s('email'), type = s('type');
+    if (!name || !contact || !phone) { msg.textContent = 'Add your business name, your name and a phone number.'; return; }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'That email address doesn’t look right.'; return; }
+    const parishes = fd.getAll('parishes').map(String), services = fd.getAll('services').map(String);
+    btn.disabled = true; msg.textContent = 'Sending…';
+    const res = await sendFeedback({
+      kind: type === 'Individual installer' ? 'installer' : 'listing',
+      message: `${s('claim') ? 'CLAIM: ' + s('claim') + ' · ' : 'NEW: '}${name} (${type})`.slice(0, 3000),
+      name: contact.slice(0, 120), phone: phone.slice(0, 30), email: email || null, parish: parishes[0] ?? null,
+      context: { business: name, type, claim: s('claim') || null, website: s('website') || null, credentials: s('credentials') || null, parishes, services },
+    });
+    btn.disabled = false;
+    if (res === 'error') { msg.textContent = "We couldn't send that just now. Check your connection and try again."; return; }
+    if (res === 'preview') { msg.textContent = 'Preview mode: Supabase isn’t configured, so this wasn’t saved.'; return; }
+    f.reset();
+    msg.textContent = "Thanks! We'll contact you to confirm your details before your listing goes live.";
   });
 </script>
