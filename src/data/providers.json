@@ -289,36 +289,6 @@
   "logo": "https://carribsol.com/assets/img/logo-carribsol-dark.png"
  },
  {
-  "slug": "civilectric-solutions-ltd",
-  "kind": "company",
-  "name": "Civilectric Solutions Ltd (Jampower)",
-  "businessType": "Installer",
-  "tagline": "Solar installation",
-  "tags": [
-   "Solar PV",
-   "Commercial",
-   "EV Charging"
-  ],
-  "servicesRaw": "Solar PV; Commercial; EV chargers",
-  "city": "Kingston",
-  "parishHq": "Kingston",
-  "parishes": [
-   "Kingston"
-  ],
-  "address": "Orange Street, Downtown Kingston (office + warehouse)",
-  "website": "https://www.civilectric.com",
-  "phone": "",
-  "email": "",
-  "batteryStorage": false,
-  "sponsored": false,
-  "verified": false,
-  "checked": "",
-  "sources": [
-   "Business View Caribbean (2022)"
-  ],
-  "notes": "Est. 2014; MD David Pijuan; EPC for C&I; C&I turnkey; announced rebrand to Jampower; warehouses Kingston + MoBay"
- },
- {
   "slug": "conserve-it-ltd",
   "kind": "company",
   "name": "Conserve It Ltd",
@@ -710,6 +680,38 @@
    "workandjam"
   ],
   "notes": "NEW LEAD (Nov 2026 enrichment); Systems 1-20kW; confirm active"
+ },
+ {
+  "slug": "jampower",
+  "kind": "company",
+  "name": "Jampower Ltd (formerly Civilectric Solutions)",
+  "businessType": "Installer",
+  "tagline": "Solar installation",
+  "tags": [
+   "Solar PV",
+   "Commercial",
+   "Maintenance",
+   "EV Charging"
+  ],
+  "servicesRaw": "Solar PV; Commercial; EV chargers",
+  "city": "Kingston",
+  "parishHq": "St. Andrew",
+  "parishes": [
+   "St. Andrew"
+  ],
+  "address": "22b Old Hope Road, Kingston",
+  "website": "https://www.jampower.com",
+  "phone": "",
+  "email": "",
+  "batteryStorage": false,
+  "sponsored": false,
+  "verified": false,
+  "checked": "",
+  "sources": [
+   "Business View Caribbean (2022)",
+   "jampower.com"
+  ],
+  "notes": "Est. 2014; MD David Pijuan; EPC for C&I; C&I turnkey; announced rebrand to Jampower; warehouses Kingston + MoBay"
  },
  {
   "slug": "jamsolar",
