@@ -296,7 +296,10 @@
   "tagline": "Solar installation",
   "tags": [
    "Solar PV",
-   "Battery Storage"
+   "Battery Storage",
+   "Water Heaters",
+   "Commercial",
+   "Off-grid"
   ],
   "servicesRaw": "Solar PV; Battery Storage",
   "city": "Kingston",
@@ -304,17 +307,18 @@
   "parishes": [
    "St. Andrew"
   ],
-  "address": "12 Truman Avenue, Kingston 10",
+  "address": "12 Truman Avenue, Richmond Park, Kingston 10",
   "website": "https://conserveitja.com",
-  "phone": "",
-  "email": "",
+  "phone": "(876) 754-0220; (876) 579-7040",
+  "email": "info@conserveitja.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
   "checked": "",
   "sources": [
    "ENF Solar directory",
-   "JaRanks (Aug 2026)"
+   "JaRanks (Aug 2026)",
+   "conserveitja.com"
   ],
   "notes": "",
   "logo": "https://conserveitja.com/wp-content/uploads/2023/02/Website-logo.png"
