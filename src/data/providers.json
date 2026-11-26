@@ -66,13 +66,14 @@
  {
   "slug": "alternative-power-sources",
   "kind": "company",
-  "name": "Alternative Power Sources (APS) Ltd",
+  "name": "Alternative Power Sources Jamaica Ltd (APS)",
   "businessType": "Installer",
   "tagline": "Solar installation",
   "tags": [
    "Solar PV",
    "Battery Storage",
-   "Water Heaters"
+   "Water Heaters",
+   "Commercial"
   ],
   "servicesRaw": "Solar PV; Battery Storage; Solar water heating; Wind turbines; Electrical design; Energy audits",
   "city": "Kingston",
@@ -81,9 +82,9 @@
    "St. Andrew"
   ],
   "address": "4 Strathairn Avenue, Kingston 10",
-  "website": "",
-  "phone": "(876) 960-4886 (ENF); (876) 926-2053 / 926-7383 (workandjam)",
-  "email": "",
+  "website": "https://apsja.com",
+  "phone": "(876) 926-2053",
+  "email": "customercare@apsja.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -92,9 +93,11 @@
    "ENF Solar directory",
    "JERA lenders catalogue (Oct 2023)",
    "JIS",
-   "Jamaica Observer (2015)"
+   "Jamaica Observer (2015)",
+   "apsja.com"
   ],
-  "notes": "NAME FIX: was \"Alternate Power Solutions\" - real name Alternative Power Sources; long-established (UTECH 100kW, Bermuda expansion 2015); phones differ by source - call to confirm; update page slug; Full name from JERA lender catalogue; Caribbean Energy Finance partner"
+  "notes": "NAME FIX: was \"Alternate Power Solutions\" - real name Alternative Power Sources; long-established (UTECH 100kW, Bermuda expansion 2015); phones differ by source - call to confirm; update page slug; Full name from JERA lender catalogue; Caribbean Energy Finance partner",
+  "logo": "https://apsja.com/wp-content/uploads/2016/02/Logo.png"
  },
  {
   "slug": "atl",
