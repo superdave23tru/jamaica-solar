@@ -341,8 +341,8 @@
   ],
   "address": "27 Westlake Avenue, Kingston 10",
   "website": "https://www.eandspowersystemsolutions.com",
-  "phone": "",
-  "email": "",
+  "phone": "(876) 779-8802; (876) 314-1120",
+  "email": "enspsol@gmail.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -351,7 +351,8 @@
    "ENF Solar directory",
    "ENF Solar profile"
   ],
-  "notes": "Inverters Growatt/Solis/Deye; panels Resun"
+  "notes": "Inverters Growatt/Solis/Deye; panels Resun",
+  "logo": "https://www.eandspowersystemsolutions.com/assets/logo-700x350.png"
  },
  {
   "slug": "enersave-solutions",
@@ -371,8 +372,8 @@
   ],
   "address": "Shop 12, Lower Manor Park Plaza, Kingston",
   "website": "https://enersavesolutions.com",
-  "phone": "(876) 334-0125 (call/WhatsApp)",
-  "email": "",
+  "phone": "(876) 925-9366; (876) 931-9770; (876) 334-0125 (WhatsApp)",
+  "email": "sales@enersavesolutions.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -412,7 +413,8 @@
    "ENF Solar directory",
    "ENF Solar profile"
   ],
-  "notes": ""
+  "notes": "",
+  "logo": "https://img1.wsimg.com/isteam/ip/d53bd9cd-9d3c-4f2a-82b1-e5761f80a2d8/Image%203000.0x1500%20copy%205.0%20(1).png"
  },
  {
   "slug": "fosrich-company-ltd",
@@ -612,7 +614,7 @@
   ],
   "address": "Lot 2 Kendal, Shooters Hill, Mandeville (HQ); Kingston branch now Barbican (moved Oct 2026); Reading, Montego Bay",
   "website": "https://isratech.com",
-  "phone": "MoBay (876) 605-5521",
+  "phone": "(876) 603-3946 (Kendal HQ); (876) 754-5443 (Kingston); (876) 605-5521 (MoBay)",
   "email": "",
   "batteryStorage": false,
   "sponsored": false,
@@ -623,7 +625,8 @@
    "isratech.com",
    "Jamaica Observer (Oct 2026)"
   ],
-  "notes": "Old Kingston phone 876-754-5443 was Trade Centre branch - may be stale after Barbican move"
+  "notes": "Old Kingston phone 876-754-5443 was Trade Centre branch - may be stale after Barbican move",
+  "logo": "https://isratech.com/wp-content/uploads/2025/12/IJL-Jamaica-web-300x121.png"
  },
  {
   "slug": "its-electric-jamaica",
@@ -642,9 +645,9 @@
    "St. Andrew"
   ],
   "address": "19 Kew Road, Kingston 10",
-  "website": "",
-  "phone": "",
-  "email": "",
+  "website": "https://itselectricjamaica.com",
+  "phone": "(876) 829-5389",
+  "email": "sales@itselectricja.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -653,7 +656,8 @@
    "ENF Solar directory",
    "ENF Solar profile"
   ],
-  "notes": "NAME FIX: IEJ = It's Electric Jamaica; founded Jul 2023; residential + commercial; Full name unknown - confirm"
+  "notes": "NAME FIX: IEJ = It's Electric Jamaica; founded Jul 2023; residential + commercial; Full name unknown - confirm",
+  "logo": "https://img1.wsimg.com/isteam/ip/58e00e32-16d2-42d7-8f9a-47a160f510d8/IEJ%20logo%202026.png"
  },
  {
   "slug": "jamaica-solar-solutions",
@@ -735,8 +739,8 @@
   ],
   "address": "Cotton Tree House, Bluefields, Westmoreland",
   "website": "https://www.jamsolar.com",
-  "phone": "",
-  "email": "",
+  "phone": "(876) 490-0553",
+  "email": "stevem@jamsolar.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -745,7 +749,8 @@
    "ENF Solar directory",
    "ENF Solar profile"
   ],
-  "notes": ""
+  "notes": "",
+  "logo": "https://www.jamsolar.com/images/logo-jamsolar.webp"
  },
  {
   "slug": "jmi-solar",
@@ -761,7 +766,7 @@
   "parishHq": null,
   "parishes": [],
   "address": "",
-  "website": "https://jmisolar.com",
+  "website": "",
   "phone": "",
   "email": "",
   "batteryStorage": false,
@@ -790,8 +795,8 @@
   ],
   "address": "39 Dunrobin Avenue, Kingston 10",
   "website": "https://www.konnexx.net",
-  "phone": "",
-  "email": "",
+  "phone": "(876) 908-0071; (876) 665-1222",
+  "email": "information@konnexx.net",
   "batteryStorage": false,
   "sponsored": false,
   "verified": false,
@@ -801,7 +806,8 @@
    "ENF Solar profile",
    "konnexx.net"
   ],
-  "notes": "Primarily telecom engineering firm; installs for Green Energy Savings Ltd; projects incl. Jamaica Inn, Stewarts Auto (227kWp)"
+  "notes": "Primarily telecom engineering firm; installs for Green Energy Savings Ltd; projects incl. Jamaica Inn, Stewarts Auto (227kWp)",
+  "logo": "https://static.wixstatic.com/media/782188_88f8edccf06948aebdb1989536c4ec04~mv2_d_4488_2564_s_4_2.png"
  },
  {
   "slug": "mfs-solar",
@@ -856,7 +862,8 @@
    "JaRanks (Aug 2026)",
    "Instagram ad (Oct 2026)"
   ],
-  "notes": "IG @msbs_ja (verified, 11.1K followers); Peimar 610W bifacial J$17,000 ea (Oct 2026); pallet + installer pricing"
+  "notes": "IG @msbs_ja (verified, 11.1K followers); Peimar 610W bifacial J$17,000 ea (Oct 2026); pallet + installer pricing",
+  "logo": "https://static.wixstatic.com/media/2d50b4_c9f00b40f6e94454ac0dadf276548014~mv2.png"
  },
  {
   "slug": "nr-electrical-solutions",
@@ -932,8 +939,8 @@
   ],
   "address": "8 West Henderson Boulevard, Greater Portmore",
   "website": "https://www.paragonrenewable.com",
-  "phone": "",
-  "email": "",
+  "phone": "(876) 419-9619",
+  "email": "info@paragonrenewable.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -942,7 +949,8 @@
    "ENF Solar directory",
    "ENF Solar profile"
   ],
-  "notes": "Distributor too; Sunpal panels, Growatt + Megarevo inverters (BSJ list spells it \"Megavero\")"
+  "notes": "Distributor too; Sunpal panels, Growatt + Megarevo inverters (BSJ list spells it \"Megavero\")",
+  "logo": "https://paragonrenewable.com/__l5e/assets-v1/cde39055-9ec2-46e7-86d4-c90c3203233a/paragon-logo.png"
  },
  {
   "slug": "powergrid-electrical-ltd",
@@ -990,8 +998,8 @@
   ],
   "address": "3rd Floor, The Summit Building, 11 Northside Drive, Liguanea, Kingston 6",
   "website": "https://www.powersourceja.com",
-  "phone": "",
-  "email": "",
+  "phone": "(876) 508-5815; (876) 630-2061",
+  "email": "powersourceja@gmail.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -1052,8 +1060,8 @@
   ],
   "address": "11 Worthington Avenue, Kingston",
   "website": "https://radiantnrg.co",
-  "phone": "",
-  "email": "",
+  "phone": "(876) 690-1202; (876) 690-2825",
+  "email": "sales@radiantnrg.co",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -1062,7 +1070,8 @@
    "ENF Solar directory",
    "ENF Solar profile"
   ],
-  "notes": "Panels Q Cells/Trina/Canadian/Jinko; inverters SMA/Fronius/Victron/GoodWe"
+  "notes": "Panels Q Cells/Trina/Canadian/Jinko; inverters SMA/Fronius/Victron/GoodWe",
+  "logo": "https://radiantnrg.co/wp-content/uploads/2022/06/logo-1.png"
  },
  {
   "slug": "redis",
@@ -1144,7 +1153,8 @@
    "JERA lenders catalogue (Oct 2023)",
    "Instagram ad (Oct 2026)"
   ],
-  "notes": "Dolla Financial partner; IG @rtabizenergy; package 8x620W + Deye 12kW + 16kWh Deye battery J$1.65M incl. install (Oct 2026); Deye 12K is on BSJ list"
+  "notes": "Dolla Financial partner; IG @rtabizenergy; package 8x620W + Deye 12kW + 16kWh Deye battery J$1.65M incl. install (Oct 2026); Deye 12K is on BSJ list",
+  "logo": "https://rtabiz.biz/wp-content/uploads/2025/06/rta-energy-e1750682758816.png"
  },
  {
   "slug": "saddle-energy-ltd",
@@ -1284,8 +1294,8 @@
   ],
   "address": "Unit 40, The Trade Centre, 30-32 Red Hills Road, Kingston 10",
   "website": "https://solarbuzzjamaica.com",
-  "phone": "(876) 906-4693 (workandjam - older listing)",
-  "email": "",
+  "phone": "(876) 224-5486",
+  "email": "info@solarbuzzjamaica.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -1297,7 +1307,8 @@
    "ENF Solar profile",
    "Jamaica Observer (Jul 2024)"
   ],
-  "notes": "Founded 2011; merge SBJ row here; Long-established; CEO Jason Robinson (2018)"
+  "notes": "Founded 2011; merge SBJ row here; Long-established; CEO Jason Robinson (2018)",
+  "logo": "https://solarbuzzjamaica.com/wp-content/uploads/2022/12/SolarBuzz-Logo-1.png"
  },
  {
   "slug": "solar-fanatic-ltd",
@@ -1472,11 +1483,12 @@
   "slug": "sunterra-energy-solutions",
   "kind": "company",
   "name": "SunTerra Energy Solutions",
-  "businessType": "Developer (utility-scale)",
-  "tagline": "Utility-scale solar developer",
+  "businessType": "Installer (commercial microgrids) / Developer",
+  "tagline": "Commercial solar microgrids & utility-scale developer",
   "tags": [
    "Solar PV",
-   "Battery Storage"
+   "Battery Storage",
+   "Commercial"
   ],
   "servicesRaw": "Solar PV; Battery Storage",
   "city": "Kingston",
@@ -1575,8 +1587,8 @@
   ],
   "address": "1 Market St, Junction, St. Elizabeth",
   "website": "https://solarspecialistja.com",
-  "phone": "",
-  "email": "",
+  "phone": "(876) 467-6643",
+  "email": "greenlantan@gmail.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -1585,7 +1597,8 @@
    "ENF Solar directory",
    "LinkedIn list (2024)"
   ],
-  "notes": ""
+  "notes": "",
+  "logo": "https://solarspecialistja.com/wp-content/uploads/2026/11/IMG_8352-1.png"
  },
  {
   "slug": "total-solar-energy-ltd",
@@ -1724,8 +1737,8 @@
   ],
   "address": "36 Trafalgar Road, Kingston 10",
   "website": "https://wigtonenergy.com",
-  "phone": "",
-  "email": "",
+  "phone": "(876) 960-0568",
+  "email": "wigton.info@wigtonenergy.com",
   "batteryStorage": true,
   "sponsored": false,
   "verified": false,
@@ -1736,6 +1749,7 @@
    "ENF Solar profile",
    "pv magazine (Nov 2024)"
   ],
-  "notes": "Wind farm in Manchester; HQ Kingston; won 49.83MW Clarendon solar project; Gov't-owned; JERA lease partner - mostly C&I"
+  "notes": "Wind farm in Manchester; HQ Kingston; won 49.83MW Clarendon solar project; Gov't-owned; JERA lease partner - mostly C&I",
+  "logo": "https://wigtonenergy.com/wp-content/uploads/2025/09/WIGTON-WINDFARM-LOGO-2024-2-300x181.png"
  }
 ]
