@@ -28,32 +28,6 @@
   "notes": "NEW LEAD (Nov 2026 enrichment); Est. 2012"
  },
  {
-  "slug": "alternate-energy-solutions",
-  "kind": "company",
-  "name": "Alternate Energy Solutions",
-  "businessType": "Installer",
-  "tagline": "Solar installation",
-  "tags": [
-   "Solar PV"
-  ],
-  "servicesRaw": "Solar PV",
-  "city": "",
-  "parishHq": null,
-  "parishes": [],
-  "address": "",
-  "website": "",
-  "phone": "",
-  "email": "",
-  "batteryStorage": false,
-  "sponsored": false,
-  "verified": false,
-  "checked": "",
-  "sources": [
-   "JERA lenders catalogue (Oct 2023)"
-  ],
-  "notes": "No web presence found Nov 2026 - may be a mangled name for Alternative Energy Plus; confirm with COK/JERA or drop; COK Sodality CU partner - check vs Alternative Energy Plus"
- },
- {
   "slug": "alternative-energy-plus",
   "kind": "company",
   "name": "Alternative Energy Plus",
@@ -83,7 +57,8 @@
    "ENF Solar directory",
    "JaRanks (Aug 2026)",
    "ENF Solar profile",
-   "aepjamaica.com"
+   "aepjamaica.com",
+   "JERA lenders catalogue (Oct 2023)"
   ],
   "notes": "HQ unclear - ENF now shows Portmore; confirm current branches",
   "logo": "https://aepjamaica.com/wp-content/uploads/2025/05/aep.png"
