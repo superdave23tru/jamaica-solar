@@ -10,7 +10,7 @@ interface Props {
 const { title, description = 'Impartial solar information and provider directory for Jamaica. Compare costs, estimate savings and find solar companies and installers in all 14 parishes.', section } = Astro.props;
 const fullTitle = title === 'Home' ? 'Jamaica Solar — Your guide to solar in Jamaica' : `${title} · Jamaica Solar`;
 const chev = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"></path></svg>';
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://jamaicasolar.com.jm');
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://gosolarjamaica.com');
 ---
 <!doctype html>
 <html lang="en-JM">
@@ -23,7 +23,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://jamaicasola
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="/img/hero-coast-1200.webp" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/img/hero-coast-1200.webp', Astro.site ?? 'https://gosolarjamaica.com')} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -122,7 +125,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://jamaicasola
       </div>
     </div>
     <div class="wrap footer-base">
-      <span>© 2026 Jamaica Solar · JamaicaSolar.com.jm · All prices in Jamaican dollars (JMD)</span>
+      <span>© 2026 Jamaica Solar · GoSolarJamaica.com · All prices in Jamaican dollars (JMD)</span>
       <span>A cleaner, brighter, more self-reliant Jamaica.</span>
     </div>
   </footer>

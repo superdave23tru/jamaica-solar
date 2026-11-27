@@ -1,4 +1,4 @@
-# Jamaica Solar — jamaicasolar.com.jm
+# Jamaica Solar — gosolarjamaica.com
 
 Static site built with [Astro](https://astro.build), ported from the Claude Design mockup (`JamaicaSolar.dc.html`).
 Hosted on Cloudflare Pages; data in Supabase.
@@ -43,9 +43,9 @@ Without these, the quote form runs in "preview mode" and does not send.
 1. Push this folder to a new GitHub repo.
 2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
 3. Framework preset **Astro**, build command `npm run build`, output directory `dist`.
-4. Add the environment variables above, deploy, then add the custom domain `jamaicasolar.com.jm`.
+4. Add the environment variables above, deploy, then add the custom domain `gosolarjamaica.com`.
 
 ## Before launch
 - Verify listings (status `Unverified` → `Verified`) and confirm solar sizer assumptions in `src/lib/sizer.ts` (J$/kWh rate, price model).
 - Apply the Supabase migration and set env vars so quotes are saved.
-- Set up hello@jamaicasolar.com.jm; review the Privacy page against the Data Protection Act, 2020.
+- Set up hello@gosolarjamaica.com; review the Privacy page against the Data Protection Act, 2020.
